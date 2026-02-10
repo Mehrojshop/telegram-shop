@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram Premium & Звёзды</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #121212;
+  color: white;
+  overflow-x: hidden;
+}
+header {
+  padding: 60px 20px;
+  text-align: center;
+}
+h1 {
+  font-size: 3em;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+p.subtitle {
+  font-size: 1.2em;
+  margin: 20px 0 40px;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+  animation-delay: 0.5s;
+}
+button {
+  background: #1e96c8;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+button:hover { 
+  transform: scale(1.1); 
+  background: #37aee2;
+}
+section {
+  padding: 50px 20px;
+  background: rgba(255,255,255,0.05);
+  margin: 20px;
+  border-radius: 15px;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.product {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  width: 220px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.product:hover { 
+  transform: scale(1.05); 
+  box-shadow: 0 0 20px #1e96c8; 
+}
+.product img { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+}
+footer a { color: #1e96c8; font-size: 1.5em; text-decoration: none; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Telegram Premium & Звёзды</h1>
+  <p class="subtitle">Выбирай категорию и переходи к покупке!</p>
+  <a href="https://t.me/mehrroj1" target="_blank"><button>Связаться в Telegram</button></a>
+</header>
+
+<section>
+  <h2>Telegram Premium</h2>
+  <div class="products">
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:0.3s;">
+      <h3><i class="fab fa-telegram" style="margin-right:8px;"></i>Premium 1 месяц</h3>
+      <p>Цена: 200₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:0.6s;">
+      <h3><i class="fab fa-telegram" style="margin-right:8px;"></i>Premium 3 месяца</h3>
+      <p>Цена: 500₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:0.9s;">
+      <h3><i class="fab fa-telegram" style="margin-right:8px;"></i>Premium 6 месяцев</h3>
+      <p>Цена: 900₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Telegram Звёзды</h2>
+  <div class="products">
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:0.3s;">
+      <h3>⭐️ 10 Звёзд</h3>
+      <p>Цена: 50₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:0.6s;">
+      <h3>⭐️ 50 Звёзд</h3>
+      <p>Цена: 200₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:0.9s;">
+      <h3>⭐️ 100 Звёзд</h3>
+      <p>Цена: 350₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+    <div class="product" style="animation: fadeIn 1s forwards; animation-delay:1.2s;">
+      <h3>⭐️ 500 Звёзд</h3>
+      <p>Цена: 1500₽</p>
+      <a href="https://t.me/magazpremstars_bot"><button>Купить</button></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>поддержка телеграм:</p>
+  <a href="https://t.me/mehrroj1" target="_blank"><i class="fab fa-telegram"></i></a>
+</footer>
+
+<script>
+// Анимация появления при скролле
+const products = document.querySelectorAll('.product');
+window.addEventListener('scroll', () => {
+  const triggerBottom = window.innerHeight / 5 * 4;
+  products.forEach(product => {
+    const productTop = product.getBoundingClientRect().top;
+    if(productTop < triggerBottom){
+      product.style.opacity = '1';
+      product.style.transform = 'translateY(0)';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
